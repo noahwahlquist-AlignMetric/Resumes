@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noah Wahlquist - Resume</title>
+    <!-- Modern, Professional Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-bg: #212e40;     /* Deep Navy - Professional */
+            --primary-text: #2c3e50;   /* Dark Grey/Blue for text */
+            --accent-color: #4a90e2;   /* Sophisticated Blue */
+            --sidebar-width: 33%;      /* Golden ratio-ish width */
+            --white: #ffffff;
+            --light-grey: #f0f2f5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        body {
+            background-color: #555;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Paper Dimensions: Letter (8.5 x 11) */
+        .page {
+            width: 8.5in;
+            height: 11in;
+            background: var(--white);
+            display: flex;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden; /* Strict 1-page container */
+        }
+
+        /* --- SIDEBAR STYLING --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--primary-bg);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center; /* Vertically Center Content */
+            padding: 0 25px;
+            position: relative;
+        }
+
+        /* Decorative line to anchor the design */
+        .sidebar::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            bottom: 20px;
+            right: 20px;
+            border: 1px solid rgba(255,255,255,0.08);
+            pointer-events: none;
+        }
+
+        .sidebar-content-wrapper {
+            /* Wrapper to hold the actual content centered */
+            display: flex;
+            flex-direction: column;
+            gap: 30px; 
+        }
+
+        .profile-img-placeholder {
+            /* Optional: If you had a photo, it goes here. 
+               Keeping text only for now based on request to declutter */
+            display: none; 
+        }
+
+        .sidebar h2 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding-bottom: 5px;
+        }
+
+        /* Contact Info */
+        .contact-list {
+            list-style: none;
+            font-size: 0.8rem;
+        }
+        .contact-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.9;
+        }
+        .contact-list i {
+            color: var(--accent-color);
+            width: 15px;
+            text-align: center;
+        }
+        .contact-list a {
+            color: white;
+            text-decoration: none;
+        }
+
+        /* Skills & Education Blocks */
+        .info-block {
+            margin-bottom: 6px;
+        }
+        
+        .degree {
+            font-weight: 700;
+            font-size: 0.85rem;
+            color: white;
+            margin-bottom: 2px;
+        }
+        .school {
+            font-size: 0.75rem;
+            color: #b0c4de;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+        
+        .skill-list {
+            list-style: none;
+        }
+        .skill-list li {
+            font-size: 0.8rem;
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* --- MAIN CONTENT STYLING --- */
+        .main {
+            flex: 1;
+            padding: 40px 40px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            margin-bottom: 25px;
+        }
+        
+        h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: var(--primary-bg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary {
+            font-size: 0.85rem;
+            line-height: 1.5; /* High line height for readability */
+            color: #444;
+            margin-bottom: 20px;
+            text-align: justify;
+            hyphens: none;
+        }
+
+        /* Section Headers */
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .section-header h3 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.1rem;
+            color: var(--primary-bg);
+            text-transform: uppercase;
+            font-weight: 700;
+            margin-right: 15px;
+        }
+
+        .line {
+            flex: 1;
+            height: 2px;
+            background-color: #e0e0e0;
+        }
+
+        /* Experience Items */
+        .job-item {
+            margin-bottom: 18px; /* Breathing room between jobs */
+        }
+
+        .job-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 3px;
+        }
+
+        .job-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #222;
+        }
+
+        .job-date {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+
+        .job-loc {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #666;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .job-bullets {
+            list-style: none;
+        }
+
+        .job-bullets li {
+            position: relative;
+            padding-left: 15px;
+            font-size: 0.82rem;
+            line-height: 1.45; /* Critical for decluttered look */
+            color: #444;
+            margin-bottom: 4px;
+            hyphens: none;
+        }
+
+        .job-bullets li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        /* Print Button - Hidden on Print */
+        .print-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 12px 24px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 999;
+        }
+        .print-btn:hover {
+            transform: translateY(-2px);
+            background: #357abd;
+        }
+
+        @media print {
+            body {
+                background: none;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                width: 100%;
+                height: 100%;
+            }
+            .print-btn { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <button class="print-btn" onclick="window.print()">
+        <i class="fas fa-download"></i> Download PDF
+    </button>
+
+    <div class="page">
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-content-wrapper">
+                
+                <!-- Contact -->
+                <div class="info-block">
+                    <h2>Contact</h2>
+                    <ul class="contact-list">
+                        <li><i class="fas fa-phone"></i> (612) 442-8209</li>
+                        <li><i class="fas fa-envelope"></i> Noah.Wahlquist@gmail.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> Provo, UT | Woodbury, MN</li>
+                        <li><i class="fab fa-linkedin"></i> linkedin.com/in/noah-wahlquist</li>
+                    </ul>
+                </div>
+
+                <!-- Education -->
+                <div class="info-block">
+                    <h2>Education</h2>
+                    <div style="margin-bottom: 12px;">
+                        <div class="degree">B.S. Information Systems</div>
+                        <div class="school">Brigham Young University</div>
+                        <div style="font-size: 0.7rem; color: #ccc;">Anticipated May 2027</div>
+                        <div style="font-size: 0.7rem; margin-top:2px;">Minors: Global & Community Impact, Mathematics, Civic Engagement</div>
+                    </div>
+                    <div>
+                        <div class="degree">A.A. Math & Economics</div>
+                        <div class="school">Inver Hills Community College</div>
+                        <div style="font-size: 0.7rem; color: #ccc;">May 2025 | Summa Cum Laude</div>
+                        <div style="font-size: 0.7rem; margin-top:2px;">Certification: Business Analytics</div>
+                    </div>
+                </div>
+
+                <!-- Skills -->
+                <div class="info-block">
+                    <h2>Technical Skills</h2>
+                    <ul class="skill-list">
+                        <li>Alteryx Designer Core</li>
+                        <li>Tableau & Data Viz</li>
+                        <li>SQL & Database Mgmt</li>
+                        <li>Excel (VBA & Advanced)</li>
+                        <li>PowerPoint Strategy</li>
+                        <li>CommunitySuite®</li>
+                    </ul>
+                </div>
+
+                <!-- Soft Skills -->
+                <div class="info-block">
+                    <h2>Key Attributes</h2>
+                    <ul class="skill-list">
+                        <li>Strategic Leadership</li>
+                        <li>Conflict Resolution</li>
+                        <li>Public Speaking</li>
+                        <li>Cross-functional Collab</li>
+                        <li>Workflow Optimization</li>
+                    </ul>
+                </div>
+
+                <!-- Languages -->
+                <div class="info-block">
+                    <h2>Languages</h2>
+                    <ul class="skill-list">
+                        <li>English <span style="opacity:0.6;">(Native)</span></li>
+                        <li>Spanish <span style="opacity:0.6;">(Proficient)</span></li>
+                    </ul>
+                </div>
+            </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+            
+            <header>
+                <h1>Noah Wahlquist</h1>
+                <div class="subtitle">Information Systems Student & Data Analyst</div>
+            </header>
+
+            <div class="summary">
+                High-achieving Information Systems student blending technical aptitude with a strong commitment to social impact. Dedicated to leveraging data-centric skills—including SQL, Tableau, and Alteryx—to drive operational efficiency in non-profit and civic environments. Experienced in governance, community outreach, and leadership, with a track record of bridging technical resources with local community needs.
+            </div>
+
+            <!-- Experience Section -->
+            <div class="section-header">
+                <h3>Experience</h3>
+                <div class="line"></div>
+            </div>
+
+            <div class="job-item">
+                <div class="job-top">
+                    <span class="job-title">Civic Engagement Ambassador</span>
+                    <span class="job-date">Dec 2024 – Present</span>
+                </div>
+                <span class="job-loc">BYU Office of Civic Engagement - Provo, UT</span>
+                <ul class="job-bullets">
+                    <li>Leverage background in community organization to foster student involvement in civic duties and public service initiatives.</li>
+                    <li>Facilitate outreach programs, demonstrating strong leadership and the ability to motivate peers toward civic action.</li>
+                </ul>
+            </div>
+
+            <div class="job-item">
+                <div class="job-top">
+                    <span class="job-title">Board of Directors (Volunteer)</span>
+                    <span class="job-date">July 2023 – Present</span>
+                </div>
+                <span class="job-loc">Woodbury Community Foundation - Woodbury, MN</span>
+                <ul class="job-bullets">
+                    <li>Manage sensitive donor data utilizing internal CommunitySuite® Database to drive fundraising strategies and analyze trends.</li>
+                    <li>Coordinate large-scale community events including fundraisers and clothing drives in an independent and remote environment.</li>
+                </ul>
+            </div>
+
+            <div class="job-item">
+                <div class="job-top">
+                    <span class="job-title">Vice Corps Commander (Volunteer)</span>
+                    <span class="job-date">Mar 2023 – Mar 2025</span>
+                </div>
+                <span class="job-loc">JROTC Unit MN-891 - Woodbury, MN</span>
+                <ul class="job-bullets">
+                    <li>Directed mission objectives for a program of 100 cadets, forging connections with local government and business leaders.</li>
+                    <li>Synthesized complex program data to prepare presentations for staff briefings to Federal Inspectors during annual evaluations.</li>
+                    <li>Implemented feedback loops to improve unit efficiency.</li>
+                </ul>
+            </div>
+
+            <div class="job-item">
+                <div class="job-top">
+                    <span class="job-title">Election Judge</span>
+                    <span class="job-date">Oct 2024 – Nov 2024</span>
+                </div>
+                <span class="job-loc">Washington County Election Judges</span>
+                <ul class="job-bullets">
+                    <li>Ensured technical consistency between different stations and software systems while adhering to strict legal protocols.</li>
+                    <li>Took accountability for ballot integrity and resolved conflicts.</li>
+                </ul>
+            </div>
+
+        </main>
+    </div>
+
+</body>
+</html>
